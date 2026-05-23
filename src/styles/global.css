@@ -1,0 +1,155 @@
+/* ====================================================
+   global.css — Base styles, fonts, CSS variables.
+   Every other stylesheet inherits from these tokens.
+   ==================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap');
+
+/* ── Design Tokens ───────────────────────────────── */
+:root {
+  --gold:          #c9a84c;
+  --gold-light:    #e8d5a3;
+  --gold-dark:     #8a6c2a;
+  --black:         #0a0a0a;
+  --dark:          #111111;
+  --card:          #161616;
+  --border:        rgba(201, 168, 76, 0.2);
+  --text-primary:  #f0ead6;
+  --text-secondary:#9a8a6a;
+  --text-muted:    #5a4f3a;
+  --green:         #4caf7d;
+  --amber:         #c9a84c;
+  --red:           #c0392b;
+  --radius:        12px;
+  --radius-lg:     20px;
+  --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Shell ───────────────────────────────────── */
+.app-container {
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+/* ── Header ──────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.header-icon {
+  font-size: 2rem;
+  color: var(--gold);
+}
+
+.header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.header-greeting {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.header-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+/* ── Tab Navigation ──────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  padding: 24px 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+  color: var(--gold-light);
+}
+
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── Main Content ────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 32px 0;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }

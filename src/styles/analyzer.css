@@ -1,0 +1,225 @@
+/* ====================================================
+   analyzer.css — Meal upload, analysis results,
+   score ring, and action buttons.
+   ==================================================== */
+
+/* ── Upload Zone ─────────────────────────────────── */
+.upload-zone {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+  background: rgba(201, 168, 76, 0.02);
+}
+
+.upload-zone:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.upload-zone.has-image {
+  border-style: solid;
+  border-color: var(--border);
+  min-height: 320px;
+}
+
+/* ── Upload Prompt ───────────────────────────────── */
+.upload-prompt {
+  text-align: center;
+  padding: 40px;
+}
+
+.upload-icon {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.upload-prompt p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.upload-sub {
+  font-size: 0.75rem !important;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* ── Meal Preview Image ──────────────────────────── */
+.meal-preview {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Error ───────────────────────────────────────── */
+.analyzer-error {
+  color: var(--red);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ── Analyze Button ──────────────────────────────── */
+.analyze-button {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  border-radius: var(--radius);
+  color: var(--black);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  margin-top: 20px;
+  padding: 18px 32px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.analyze-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+}
+
+.analyze-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Results Panel ───────────────────────────────── */
+.results-panel {
+  margin-top: 32px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(201, 168, 76, 0.02);
+}
+
+/* ── Score Ring ──────────────────────────────────── */
+.score-ring-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 28px;
+}
+
+.score-ring {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+
+.score-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1;
+}
+
+.score-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.score-unit {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── Result Text ─────────────────────────────────── */
+.result-text {
+  margin-bottom: 28px;
+}
+
+.result-line {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+/*  INSIGHT line gets special gold treatment */
+.insight-line {
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Action Buttons ──────────────────────────────── */
+.result-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.speak-button,
+.new-meal-button {
+  flex: 1;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  padding: 14px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.speak-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.speak-button:hover {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.new-meal-button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.new-meal-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
